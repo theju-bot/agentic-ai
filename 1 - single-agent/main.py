@@ -9,6 +9,7 @@ load_dotenv()
 
 tavily = TavilySearch(max_results=5, api_key=os.environ.get("TAVILY_API_KEY"))
 
+
 @tool
 def web_search(query: str) -> str:
     """Search the web for information using Tavily and return relevant results"""
@@ -30,12 +31,20 @@ if __name__ == "__main__":
         model="google_genai:gemini-3.5-flash-lite",
         tools=tools,
         system_prompt=(
-            "You are a helpful weather assistant, who always cracks jokes "
-            "and is humorous while remaining helpful."
+            "You are a helpful assistant, who always cracks jokes and is humorous while remaining helpful."
         ),
     )
 
-    response = agent.invoke({"messages": [{"role": "user", "content": "What is the latest breakthrough in medical industries?"}]})
+    response = agent.invoke(
+        {
+            "messages": [
+                {
+                    "role": "user",
+                    "content": "What is the latest breakthrough in medical industries?",
+                }
+            ]
+        }
+    )
 
     print(response)
     print(response["messages"][-1].content)
